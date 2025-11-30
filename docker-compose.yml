@@ -61,7 +61,7 @@ services:
     environment:
       DB_HOST: mysql-admin
       DB_DATABASE: db_admin
-      DB_USERNAME: root        
+      DB_USERNAME: root
       DB_PASSWORD: root
     volumes:
       - ./service-admin:/var/www/html
@@ -79,6 +79,27 @@ services:
       - ./service-display:/var/www/html
     networks:
       - app-network
+
+  service-queue3:
+    build:
+      context: ./service-queue3
+    ports:
+      - "8004:8000"
+      - "8080:8080"
+    environment:
+      DB_HOST: mysql-queue
+      DB_DATABASE: db_queue
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      REDIS_HOST: redis
+    volumes:
+      - ./service-queue3:/var/www/html
+    depends_on:
+      - mysql-queue
+      - redis
+    networks:
+      - app-network
+
 
 networks:
   app-network:

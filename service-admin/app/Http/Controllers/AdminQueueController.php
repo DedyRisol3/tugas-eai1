@@ -15,14 +15,14 @@ class AdminQueueController extends Controller
 
         // Kirim request ke Service Queue (Komunikasi antar Microservice)
         // Pastikan nama service di docker-compose adalah 'service-queue'
-        $response = Http::post('http://service-queue:8000/api/tickets/call-next', [
+        $response = Http::post('http://127.0.0.1:8001/api/tickets/call-next', [
             'session' => $session
         ]);
 
         if ($response->successful()) {
             // Simpan log aktivitas admin (Opsional)
             // AdminLog::create(['action' => "Called Session $session"]);
-            
+
             return $response->json();
         }
 
